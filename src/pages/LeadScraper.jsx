@@ -115,36 +115,42 @@ export default function LeadScraper() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="location">
                     Location
                   </label>
                   <Input
+                    id="location"
                     value={searchParams.location}
                     onChange={(e) => setSearchParams({ ...searchParams, location: e.target.value })}
                     placeholder="e.g., New York, NY"
+                    className="touch-target"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="radius">
                     Search Radius (miles)
                   </label>
                   <Input
+                    id="radius"
                     type="number"
                     value={searchParams.radius}
                     onChange={(e) => setSearchParams({ ...searchParams, radius: e.target.value })}
                     placeholder="25"
+                    className="touch-target"
                   />
                 </div>
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="keywords">
                   Search Keywords
                 </label>
                 <Input
+                  id="keywords"
                   value={searchParams.keywords}
                   onChange={(e) => setSearchParams({ ...searchParams, keywords: e.target.value })}
                   placeholder="restaurant, pizza, italian food"
+                  className="touch-target"
                 />
               </div>
 

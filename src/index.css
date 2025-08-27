@@ -17,10 +17,11 @@
 body {
   margin: 0;
   display: flex;
-  place-items: center;
+  flex-direction: column;
   min-width: 320px;
   min-height: 100vh;
   background-color: hsl(210 36% 96%);
+  overflow-x: hidden;
 }
 
 #root {
@@ -49,10 +50,24 @@ body {
 
 @layer utilities {
   .text-display {
-    @apply text-4xl font-bold;
+    @apply text-3xl md:text-4xl font-bold;
   }
   
   .text-small {
     @apply text-sm opacity-80;
+  }
+  
+  /* Responsive spacing utilities */
+  .mobile-py {
+    @apply py-4 md:py-6;
+  }
+  
+  .mobile-px {
+    @apply px-3 md:px-6;
+  }
+  
+  /* Touch-friendly utilities */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
   }
 }
