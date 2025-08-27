@@ -31,15 +31,23 @@ export default function AppShell({ children }) {
     <div className="min-h-screen bg-bg">
       {/* Mobile sidebar */}
       <div className={`fixed inset-0 z-50 lg:hidden ${sidebarOpen ? 'block' : 'hidden'}`}>
-        <div className="fixed inset-0 bg-gray-600 bg-opacity-75" onClick={() => setSidebarOpen(false)} />
-        <div className="fixed inset-y-0 left-0 flex w-64 flex-col bg-surface shadow-lg">
-          <div className="flex h-16 items-center justify-between px-4">
+        <div 
+          className="fixed inset-0 bg-gray-600 bg-opacity-75 transition-opacity duration-300" 
+          onClick={() => setSidebarOpen(false)} 
+        />
+        <div className="fixed inset-y-0 left-0 flex w-[280px] flex-col bg-surface shadow-lg transform transition-transform duration-300 ease-in-out">
+          <div className="flex h-16 items-center justify-between px-4 border-b border-border">
             <h1 className="text-xl font-bold text-primary">ScaleCraft AI</h1>
-            <Button variant="ghost" onClick={() => setSidebarOpen(false)}>
+            <Button 
+              variant="ghost" 
+              onClick={() => setSidebarOpen(false)}
+              className="touch-target"
+              aria-label="Close menu"
+            >
               <X className="h-6 w-6" />
             </Button>
           </div>
-          <nav className="flex-1 space-y-1 px-2 py-4">
+          <nav className="flex-1 space-y-2 px-3 py-6 overflow-y-auto">
             {navigation.map((item) => {
               const Icon = item.icon
               const isActive = location.pathname === item.href
@@ -47,12 +55,13 @@ export default function AppShell({ children }) {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`group flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors ${
+                  className={`group flex items-center px-3 py-3 text-base font-medium rounded-md transition-colors touch-target ${
                     isActive
                       ? 'bg-primary text-white'
                       : 'text-gray-600 hover:bg-muted hover:text-gray-900'
                   }`}
                   onClick={() => setSidebarOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   <Icon className="mr-3 h-5 w-5 flex-shrink-0" />
                   {item.name}
@@ -68,7 +77,7 @@ export default function AppShell({ children }) {
         <div className="flex h-16 items-center px-4 border-b border-border">
           <h1 className="text-xl font-bold text-primary">ScaleCraft AI</h1>
         </div>
-        <nav className="flex-1 space-y-1 px-2 py-4">
+        <nav className="flex-1 space-y-2 px-3 py-6 overflow-y-auto" aria-label="Main Navigation">
           {navigation.map((item) => {
             const Icon = item.icon
             const isActive = location.pathname === item.href
@@ -76,13 +85,14 @@ export default function AppShell({ children }) {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`group flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors ${
+                className={`group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                   isActive
                     ? 'bg-primary text-white'
                     : 'text-gray-600 hover:bg-muted hover:text-gray-900'
                 }`}
+                aria-current={isActive ? 'page' : undefined}
               >
-                <Icon className="mr-3 h-5 w-5 flex-shrink-0" />
+                <Icon className="mr-3 h-5 w-5 flex-shrink-0" aria-hidden="true" />
                 {item.name}
               </Link>
             )
@@ -96,18 +106,27 @@ export default function AppShell({ children }) {
         <div className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-border bg-surface px-4 shadow-sm">
           <Button
             variant="ghost"
-            className="lg:hidden"
+            className="lg:hidden touch-target"
             onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
           >
             <Menu className="h-6 w-6" />
           </Button>
           
           <div className="flex flex-1 items-center justify-end">
-            <div className="flex items-center gap-2">
-              <Button variant="ghost">
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="ghost" 
+                className="touch-target"
+                aria-label="Settings"
+              >
                 <Settings className="h-5 w-5" />
               </Button>
-              <Button variant="ghost">
+              <Button 
+                variant="ghost" 
+                className="touch-target"
+                aria-label="User profile"
+              >
                 <User className="h-5 w-5" />
               </Button>
             </div>
@@ -115,7 +134,7 @@ export default function AppShell({ children }) {
         </div>
 
         {/* Page content */}
-        <main className="p-6">
+        <main className="p-4 md:p-6">
           {children}
         </main>
       </div>
